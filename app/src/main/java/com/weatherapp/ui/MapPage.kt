@@ -20,6 +20,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.core.content.ContextCompat.getDrawable
+import androidx.core.graphics.drawable.toBitmap
+import androidx.core.graphics.scale
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.GoogleMap
@@ -28,6 +31,7 @@ import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
+import com.weatherapp.R
 import com.weatherapp.model.Weather
 import com.weatherapp.viewmodel.MainViewModel
 
@@ -63,35 +67,21 @@ fun MapPage(
             key(it.name) {
                 if (it.location != null) {
                     val weather = viewModel.weather(it.name)
+                    val image = weather.bitmap ?:
+                    getDrawable(context, R.drawable.loading)!!.toBitmap()
+                    val icon = BitmapDescriptorFactory
+                        .fromBitmap(image.scale(120,120))
                     val desc = if (weather == Weather.LOADING) "Carregando clima..."
                     else weather.desc
                     val marker = remember { MarkerState(position = it.location) }
-                    Marker(state = marker, title = it.name, snippet = desc)
+                    Marker( state = marker,
+                            icon = icon,
+                            title = it.name,
+                            snippet = desc)
                 }
             }
 
         }
-
-        Marker(
-            state = recife,
-            title = "Recife",
-            snippet = "Marcador em Recife",
-            icon = BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_BLUE)
-        )
-
-        Marker(
-            state = caruaru,
-            title = "Caruaru",
-            snippet = "Marcador em Caruaru",
-            icon = BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)
-        )
-
-        Marker(
-            state = joaopessoa,
-            title = "João Pessoa",
-            snippet = "Marcador em João Pessoa",
-            icon = BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_ROSE)
-        )
 
 
     }
