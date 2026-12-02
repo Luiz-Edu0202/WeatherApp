@@ -26,6 +26,11 @@ class MainViewModel (private val db: FBDatabase,
         _cities.values.toList().sortedBy { it.name }
     }
     private val _weather = mutableStateMapOf<String, Weather>()
+
+    init {
+        db.setListener(this)
+    }
+
     fun remove(city: City) {
         db.remove(city.toFBCity())
     }

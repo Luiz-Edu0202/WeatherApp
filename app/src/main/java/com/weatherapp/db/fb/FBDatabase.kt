@@ -40,12 +40,16 @@ class FBDatabase {
                     if (ex != null) return@addSnapshotListener
                     snapshots?.documentChanges?.forEach { change ->
                         val fbCity = change.document.toObject(FBCity::class.java)
-                        if (change.type == DocumentChange.Type.ADDED) {
-                            listener?.onCityAdded(fbCity)
-                        } else if (change.type == DocumentChange.Type.MODIFIED) {
-                            listener?.onCityUpdated(fbCity)
-                        } else if (change.type == DocumentChange.Type.REMOVED) {
-                            listener?.onCityRemoved(fbCity)
+                        when (change.type) {
+                            DocumentChange.Type.ADDED -> {
+                                listener?.onCityAdded(fbCity)
+                            }
+                            DocumentChange.Type.MODIFIED -> {
+                                listener?.onCityUpdated(fbCity)
+                            }
+                            DocumentChange.Type.REMOVED -> {
+                                listener?.onCityRemoved(fbCity)
+                            }
                         }
                     }
                 }
