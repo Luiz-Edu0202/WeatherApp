@@ -1,12 +1,12 @@
 package com.weatherapp.ui.nav
 
-import ListPage
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.weatherapp.ui.HomePage
+import com.weatherapp.ui.ListPage
 import com.weatherapp.ui.MapPage
 import com.weatherapp.viewmodel.MainViewModel
 
