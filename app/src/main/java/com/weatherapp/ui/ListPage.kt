@@ -27,6 +27,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.weatherapp.model.City
 import android.widget.Toast
+import androidx.compose.ui.res.painterResource
+import coil.compose.AsyncImage
+import com.weatherapp.R
 import com.weatherapp.model.Weather
 import com.weatherapp.ui.nav.Route
 import com.weatherapp.viewmodel.MainViewModel
@@ -72,9 +75,11 @@ fun CityItem(
         modifier = modifier.fillMaxWidth().padding(8.dp).clickable { onClick() },
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            Icons.Rounded.FavoriteBorder,
-            contentDescription = ""
+        AsyncImage( // Substitui o Icon(...)
+            model = weather.imgUrl,
+            modifier = modifier.size(75.dp),
+            error = painterResource(id = R.drawable.loading),
+            contentDescription = "Imagem"
         )
         Spacer(modifier = Modifier.size(12.dp))
         Column(modifier = modifier.weight(1f)) {
